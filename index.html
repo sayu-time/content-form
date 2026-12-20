@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>홈페이지 내용 채우기</title>
+<style>
+  :root { --ink:#282828; --cream:#f5f5f2; --bar:#dfdad1; --edit:#2f5bea; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font:14px/1.6 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
+  .page { max-width:960px; margin:0 auto; padding-bottom:110px; }
+  .guide { background:#eef2ff; padding:14px 16px; font-size:15px; }
+  .guide b { color:var(--edit); }
+  h2 { margin:40px 16px 12px; font-size:13px; color:var(--edit); border-bottom:2px solid var(--edit); padding-bottom:4px; }
+  .help { margin:0 16px 10px; color:#666; font-size:13px; }
+  input, textarea { font:inherit; color:inherit; width:100%; border:1.5px dashed #8aa0e8; border-radius:4px; background:rgba(255,255,255,.75); padding:8px 10px; text-align:inherit; }
+  textarea { min-height:70px; resize:vertical; }
+  input:focus, textarea:focus { outline:2px solid var(--edit); border-style:solid; background:#fff; }
+  .filled { border-style:solid; border-color:#2e9e5b; }
+  .pic { position:relative; display:block; background:#e9e9e4 center/cover no-repeat; border:2px dashed #8aa0e8; cursor:pointer; min-height:110px; }
+  .pic input { position:absolute; width:1px; height:1px; opacity:0; }
+  .pic span { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); background:var(--edit); color:#fff; border-radius:30px; padding:8px 16px; font-weight:700; white-space:nowrap; font-size:13px; }
+  .pic.filled { border:2px solid #2e9e5b; background-size:contain; }
+  .pic.filled span { top:auto; bottom:4px; transform:translateX(-50%); background:#2e9e5b; }
+  .pic:focus-within { outline:3px solid var(--edit); }
+  .bar { background:var(--bar); display:grid; grid-template-columns:1fr 1.2fr 1fr; gap:8px; padding:10px; align-items:center; }
+  .bar div { display:flex; gap:6px; }
+  .bar input { padding:6px; font-size:12px; text-align:center; }
+  .hero { display:grid; grid-template-columns:1fr 1fr; gap:12px; background:var(--cream); padding:16px; }
+  .stack > * + * { margin-top:8px; }
+  .grid { display:grid; gap:12px; padding:0 16px; }
+  .g3 { grid-template-columns:repeat(3,1fr); }
+  .g2 { grid-template-columns:repeat(2,1fr); }
+  .card .pic { aspect-ratio:1; }
+  .card > * + * { margin-top:6px; }
+  .del { border:0; background:none; color:#b00; cursor:pointer; padding:2px 0; font-size:13px; }
+  .add { margin:12px 16px 0; width:calc(100% - 32px); padding:12px; border:2px dashed var(--edit); background:#fff; color:var(--edit); font-weight:700; border-radius:8px; cursor:pointer; }
+  .cat .pic { aspect-ratio:1; margin-top:8px; }
+  .msg .pic { aspect-ratio:2/3; margin-bottom:8px; }
+  .consult { background:#486852; color:#fff; padding:16px; display:grid; grid-template-columns:1fr 1.4fr; gap:12px; }
+  .consult input, .consult textarea { color:var(--ink); }
+  .foot { background:var(--cream); padding:16px; }
+  .field { display:block; margin:0 16px 10px; }
+  .foot .field { margin:0 0 10px; }
+  .field b { display:block; font-size:13px; }
+  .send { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid #ddd; padding:10px 16px; display:flex; gap:12px; align-items:center; justify-content:center; z-index:9; }
+  .send button { border:0; background:var(--edit); color:#fff; font-weight:700; font-size:17px; border-radius:8px; padding:12px 40px; cursor:pointer; }
+  .send button:disabled { opacity:.5; }
+  #status { font-size:13px; }
+  .done { padding:80px 20px; text-align:center; font-size:18px; }
+  @media (max-width:640px) {
+    .hero, .consult { grid-template-columns:1fr; }
+    .g3 { grid-template-columns:1fr 1fr; }
+    .g3.msg { grid-template-columns:1fr; }
+    .msg .pic { aspect-ratio:4/3; }
+    .bar { grid-template-columns:1fr; }
+    .send { flex-direction:column; gap:4px; }
+    .send button { width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <div class="guide">
+    아래는 홈페이지와 같은 모양입니다. <b>파란 점선 칸을 눌러</b> 글을 쓰고 사진을 넣은 뒤, 맨 아래 <b>[보내기]</b>를 누르세요.<br>
+    회색 글씨는 예시입니다. 모르는 칸은 비워 두셔도 됩니다. 쓰던 내용은 이 기기에 저장됩니다.
+  </div>
+
+  <h2>작성하시는 분</h2>
+  <label class="field"><b>이름 *</b><input data-k="작성자 이름"></label>
+  <label class="field"><b>연락처 *</b><input data-k="작성자 연락처" inputmode="tel"></label>
+
+  <h2>① 맨 위 메뉴와 로고</h2>
+  <div class="bar">
+    <div><input data-k="메뉴1" placeholder="제품"><input data-k="메뉴2" placeholder="브랜드"></div>
+    <div><input data-k="브랜드 이름" placeholder="브랜드 이름"></div>
+    <div><input data-k="메뉴3" placeholder="매장"><input data-k="메뉴4" placeholder="고객센터"></div>
+  </div>
+  <p class="help" style="margin-top:8px">로고 이미지가 있으면 넣어 주세요.</p>
+  <div class="grid g3"><label class="pic" data-img="로고" data-png="1"></label></div>
+
+  <h2>② 첫 화면</h2>
+  <div class="hero">
+    <div class="stack">
+      <input data-k="첫화면 상품명" placeholder="대표 상품 이름">
+      <input data-k="첫화면 상품 종류" placeholder="상품 종류 (예: 향초)">
+      <textarea data-k="첫화면 설명" placeholder="상품을 두세 줄로 소개해 주세요."></textarea>
+      <input data-k="첫화면 버튼" placeholder="자세히 보기">
+      <label class="pic" data-img="첫화면 상품 사진(배경 없는 것)" data-png="1" style="height:160px"></label>
+    </div>
+    <label class="pic" data-img="첫화면 큰 배경 사진" style="min-height:300px"></label>
+  </div>
+
+  <h2>③ 인기 상품</h2>
+  <label class="field"><b>이 줄의 제목</b><input data-k="인기상품 제목" placeholder="Most Popular"></label>
+  <div class="grid g3" id="list-인기상품"></div>
+  <button type="button" class="add" data-add="인기상품">+ 상품 추가</button>
+
+  <h2>④ 큰 사진 2칸 (상품 종류)</h2>
+  <div class="grid g2 cat">
+    <div><input data-k="분류1 이름" placeholder="향수 컬렉션"><label class="pic" data-img="분류1 사진"></label></div>
+    <div><input data-k="분류2 이름" placeholder="캔들"><label class="pic" data-img="분류2 사진"></label></div>
+  </div>
+
+  <h2>⑤ 브랜드 이야기</h2>
+  <label class="field"><b>크게 들어가는 한 줄 (짧은 영문 2~4단어가 잘 어울립니다)</b><input data-k="브랜드 슬로건" placeholder="FIND YOUR MOMENT"></label>
+  <div class="grid g3 msg">
+    <div><label class="pic" data-img="이야기1 사진"></label><textarea data-k="이야기1 문장" placeholder="첫 번째 문장"></textarea></div>
+    <div><label class="pic" data-img="이야기2 사진"></label><textarea data-k="이야기2 문장" placeholder="두 번째 문장"></textarea></div>
+    <div><label class="pic" data-img="이야기3 사진"></label><textarea data-k="이야기3 문장" placeholder="세 번째 문장"></textarea></div>
+  </div>
+
+  <h2>⑥ 상품 더보기</h2>
+  <label class="field"><b>이 줄의 제목</b><input data-k="상품더보기 제목" placeholder="Body Fragrance"></label>
+  <div class="grid g3" id="list-상품더보기"></div>
+  <button type="button" class="add" data-add="상품더보기">+ 상품 추가</button>
+
+  <h2>⑦ 상담 안내</h2>
+  <div class="consult">
+    <div class="stack">
+      <input data-k="상담 제목" placeholder="맞춤 향 추천">
+      <textarea data-k="상담 설명" placeholder="어떤 상담을 해주는지 적어 주세요."></textarea>
+      <input data-k="상담 버튼" placeholder="지금 상담하기">
+      <input data-k="상담 연결 방법" placeholder="버튼을 누르면 갈 곳 (카카오톡 주소, 전화번호 등)">
+    </div>
+    <label class="pic" data-img="상담 배경 사진" style="min-height:220px"></label>
+  </div>
+
+  <h2>⑧ 맨 아래 정보</h2>
+  <div class="foot">
+    <label class="field"><b>구독·할인 안내 문구</b><input data-k="구독 안내" placeholder="첫 주문 10% 할인"></label>
+    <label class="field"><b>매장 주소</b><input data-k="매장 주소"></label>
+    <label class="field"><b>전화 / 이메일</b><input data-k="회사 연락처"></label>
+    <label class="field"><b>SNS 주소 (인스타그램 등)</b><input data-k="SNS"></label>
+  </div>
+
+  <h2>그 밖에 하고 싶은 말</h2>
+  <div class="field"><textarea data-k="요청사항" placeholder="원하는 분위기, 색, 참고 사이트 등"></textarea></div>
+</div>
+
+<div class="send"><span id="status"></span><button type="button" id="send">보내기</button></div>
+
+<script>
+(function () {
+  var KEY = 'content-form-v1', MAXITEMS = 12;
+  var page = document.getElementById('page'), statusEl = document.getElementById('status'), sendBtn = document.getElementById('send');
+  var texts = {}, lists = { '인기상품': [], '상품더보기': [] }, images = {}, seq = 0;
+
+  /* 사진은 용량이 커서 IndexedDB에 따로 저장 */
+  var dbP = new Promise(function (res) {
+    try {
+      var r = indexedDB.open(KEY, 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('img'); };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { res(null); };
+    } catch (e) { res(null); }
+  });
+  function dbDo(mode, fn) { return dbP.then(function (db) { if (db) fn(db.transaction('img', mode).objectStore('img')); }); }
+
+  function persist() {
+    try { localStorage.setItem(KEY, JSON.stringify({ texts: texts, lists: lists, seq: seq })); }
+    catch (e) { statusEl.textContent = '이 기기에는 임시저장이 안 됩니다. 창을 닫지 마세요.'; }
+  }
+
+  function bindText(el, get, set) {
+    el.value = get() || '';
+    el.classList.toggle('filled', !!el.value);
+    if (!el.getAttribute('aria-label') && el.placeholder) el.setAttribute('aria-label', el.placeholder);
+    el.addEventListener('input', function () { set(el.value); el.classList.toggle('filled', !!el.value); persist(); });
+  }
+
+  function show(label, dataUrl) {
+    label.style.backgroundImage = dataUrl ? 'url(' + dataUrl + ')' : '';
+    label.classList.toggle('filled', !!dataUrl);
+    label.querySelector('span').textContent = dataUrl ? '✓ 바꾸기' : '📷 사진 넣기';
+  }
+
+  function shrink(file, png) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var k = Math.min(1, (png ? 1400 : 2000) / Math.max(im.width, im.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        res(png && file.type !== 'image/jpeg' ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', .85));
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); rej(); };
+      im.src = url;
+    });
+  }
+
+  function bindPic(label) {
+    var key = label.dataset.img;
+    label.innerHTML = '<input type="file" accept="image/*"><span></span>';
+    var input = label.querySelector('input');
+    input.setAttribute('aria-label', key + ' 넣기');
+    show(label, images[key]);
+    input.addEventListener('change', function () {
+      var f = input.files[0];
+      if (!f) return;
+      shrink(f, !!label.dataset.png).then(function (d) {
+        images[key] = d; show(label, d);
+        dbDo('readwrite', function (s) { s.put(d, key); });
+      }, function () { alert('이 사진은 열 수 없습니다. JPG나 PNG 사진으로 넣어 주세요.'); });
+    });
+  }
+
+  function renderList(name) {
+    var box = document.getElementById('list-' + name);
+    box.innerHTML = '';
+    lists[name].forEach(function (item, i) {
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = '<label class="pic" data-png="1"></label><input placeholder="상품 이름"><textarea placeholder="향 노트 / 특징"></textarea><input placeholder="용량 (예: 50 ml)"><input placeholder="가격 (예: 45,000원)" inputmode="numeric"><button type="button" class="del">이 상품 빼기</button>';
+      var pic = card.querySelector('.pic');
+      pic.dataset.img = name + ' 사진 ' + item.id;
+      bindPic(pic);
+      var fields = card.querySelectorAll('input:not([type=file]), textarea');
+      ['name', 'note', 'size', 'price'].forEach(function (f, n) {
+        bindText(fields[n], function () { return item[f]; }, function (v) { item[f] = v; });
+      });
+      card.querySelector('.del').onclick = function () {
+        if (!confirm('이 상품 칸을 뺄까요?')) return;
+        delete images[pic.dataset.img];
+        dbDo('readwrite', function (s) { s.delete(pic.dataset.img); });
+        lists[name].splice(i, 1); persist(); renderList(name);
+      };
+      box.appendChild(card);
+    });
+  }
+  function addItem(name) {
+    if (lists[name].length >= MAXITEMS) { alert('한 줄에 ' + MAXITEMS + '개까지 넣을 수 있습니다.'); return; }
+    lists[name].push({ id: ++seq }); persist(); renderList(name);
+  }
+
+  function start() {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (saved) { texts = saved.texts; lists = saved.lists; seq = saved.seq; }
+    else { Object.keys(lists).forEach(function (n) { for (var i = 0; i < 3; i++) lists[n].push({ id: ++seq }); }); }
+    page.querySelectorAll('[data-k]').forEach(function (el) {
+      var k = el.dataset.k;
+      bindText(el, function () { return texts[k]; }, function (v) { texts[k] = v; });
+    });
+    page.querySelectorAll('.pic[data-img]').forEach(bindPic);
+    Object.keys(lists).forEach(renderList);
+    page.querySelectorAll('[data-add]').forEach(function (b) { b.onclick = function () { addItem(b.dataset.add); }; });
+  }
+
+  dbP.then(function (db) {
+    if (!db) return start();
+    var req = db.transaction('img').objectStore('img').openCursor();
+    req.onsuccess = function () {
+      var c = req.result;
+      if (c) { images[c.key] = c.value; c.continue(); } else start();
+    };
+    req.onerror = start;
+  });
+
+  var API = 'https://script.google.com/macros/s/AKfycbzxHCMIOWq9b2k9jNxmZgttZCZyjTj50fuaejqrbczEn3rXmPfnGpj_-i7nY2ZK9Q21GA/exec';
+  /* 로그인 정보 없이 보낸다: 구글 계정이 여러 개인 휴대폰에서도 동작하도록 */
+  function call(fn) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    return fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ fn: fn, args: args }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error(r.error); return r.value; });
+  }
+
+  function collect() {
+    var rows = [];
+    page.querySelectorAll('[data-k]').forEach(function (el) { rows.push([el.dataset.k, (texts[el.dataset.k] || '').trim()]); });
+    var pics = [];
+    page.querySelectorAll('.pic[data-img]').forEach(function (l) {
+      var key = l.dataset.img;
+      if (images[key] && !l.closest('.card')) pics.push([key, images[key]]);
+    });
+    Object.keys(lists).forEach(function (name) {
+      lists[name].forEach(function (it, i) {
+        var tag = name + ' ' + (i + 1);
+        var pic = images[name + ' 사진 ' + it.id];
+        if (!(it.name || it.note || it.size || it.price || pic)) return;
+        rows.push([tag, [it.name, it.note, it.size, it.price].map(function (v) { return (v || '').trim() || '-'; }).join(' | ')]);
+        if (pic) pics.push([tag + ' 사진', pic]);
+      });
+    });
+    return { rows: rows, pics: pics };
+  }
+
+  var armed = 0;
+  function disarm() {
+    clearTimeout(armed); armed = 0;
+    sendBtn.textContent = '보내기';
+    statusEl.textContent = '';
+  }
+
+  sendBtn.onclick = function () {
+    if (!(texts['작성자 이름'] || '').trim() || !(texts['작성자 연락처'] || '').trim()) {
+      alert('맨 위에 이름과 연락처를 적어 주세요.');
+      page.querySelector('[data-k="작성자 이름"]').focus();
+      return;
+    }
+    var data = collect();
+    if (!armed) {
+      armed = setTimeout(disarm, 6000);
+      sendBtn.textContent = '한 번 더 누르면 보냅니다';
+      statusEl.textContent = '사진 ' + data.pics.length + '장과 작성한 내용을 보냅니다.';
+      return;
+    }
+    disarm();
+    sendBtn.disabled = true;
+    statusEl.textContent = '보내는 중입니다. 창을 닫지 마세요.';
+    call('begin', texts['작성자 이름'], texts['브랜드 이름'] || '').then(function (token) {
+      var chain = Promise.resolve();
+      data.pics.forEach(function (p, i) {
+        chain = chain.then(function () {
+          statusEl.textContent = '사진 보내는 중 ' + (i + 1) + ' / ' + data.pics.length;
+          return call('saveImage', token, p[0], p[1]);
+        });
+      });
+      return chain.then(function () { return call('finish', token, data.rows); });
+    }).then(function () {
+      page.innerHTML = '<div class="done">✅ 잘 받았습니다. 감사합니다!<br>고칠 것이 있으면 이 링크를 다시 열어 수정 후 한 번 더 보내 주세요.</div>';
+      document.querySelector('.send').remove();
+      window.scrollTo(0, 0);
+    }).catch(function (e) {
+      sendBtn.disabled = false;
+      statusEl.textContent = '보내지 못했습니다. 잠시 뒤 다시 눌러 주세요. 작성한 내용은 남아 있습니다.';
+    });
+  };
+})();
+</script>
+</body>
+</html>
